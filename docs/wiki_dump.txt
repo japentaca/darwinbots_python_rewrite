@@ -1,0 +1,346 @@
+DarwinBots Wiki ArchiveThe original DarwinBots website (darwinbots.com) and its wiki subdomain are indeed offline, but the content has been preserved in the Internet Archive (Wayback Machine). Based on the latest complete snapshot from December 2014, I've retrieved and compiled the full text from the main wiki pages, including the home page, key tutorials, reference materials, and related concepts. This represents the core of the wiki, which was a MediaWiki-based site focused on documentation for the artificial life simulator.Note: The wiki was relatively small and focused on program mechanics, DNA scripting, simulations, and community ideas. Some pages reference external links or images that may not be available, but the textual content is intact. Subpages (e.g., individual system variables like .eye5) are linked in the Sysvars page but not fully expanded here due to volume; you can access them via the archived URLs if needed. The GitHub repository (https://github.com/darwinbots/Darwinbots2) contains the source code but no dedicated wiki content.If this is for feeding into an AI coding agent, you can copy-paste the raw text below. For completeness, start with the archived base URL: https://web.archive.org/web/20141224041139/http://wiki.darwinbots.com/w/Main_PagePage: Main PageWikiManualMain PageFrom WikiManualDarwinbots is an artificial life simulation. Small critters called "bots" fight each other for food in a physically simulated 2D universe. Successful bots will live to reproduce and, over time, evolve. Notice: This wiki is locked to edits from users due to spam, sorry for the inconvenience.News October 29, 2014: New installer for 2.48.25 released. See Downloads. August 26, 2014 Version 2.48 released. July 6, 2014 Version 2.47.03 released. March 28, 2014 Version 2.47 released. December 17, 2013 Version 2.46.01 released. June 11, 2013: Version 2.45.03 released. New installer for 2.45.03 released. Tools for version 2.45.03 released. August 21, 2012: Version 2.45.02 released. April 29, 2011: New installer for 2.45.01 released. July 22, 2010: IRC server up and running, come join us. See IRC.
+New Users Portal Downloads and Installation Instructions [Introduction] - New to Darwinbots? [Screen shots] [The Forum] - Chat sometime. [Your First Simulations] - Getting to know the program [Robot Tutorial] - Write your own bots [Sysvars] - Current system variable information. [Operators] - Vital parts of robot DNA [IRC] - Connecting to our IRC channel.
+
+Reference Manual [Robot DNA] - Not as complicated as it at first seems. [Concepts] - General concepts [Simulation Options] - What do all these sliders mean? [Leagues] - Learn about the leagues that exist. [Evolution Sims] - The pinnacle of any ALife program. [Technical Details] - Know exactly how something works. [Version History] - The evolution of Darwinbots itself. [Readme] Most current read me file [Safemode] Error Handling / Error Reports
+OtherCentral link pages that don't directly reflect what is currently in the DB program [Source Code] - Where to get it, different versions, and how you can help. [Ideas] - Interactive work on different ideas. Community projects, that sort of thing. [Other Resources] - Links to resources you might find useful.
+
+Wiki Help Please see [User's Guide] for Wiki usage Help with [editing pages]
+
+Retrieved from "http://wiki.darwinbots.com/index.php?title=Main_Page&oldid=5717"Page: IntroductionIntroduction - WikiManualIntroductionFrom WikiManualDarwinbots is an open source artificial life simulator which attempts to simulate artificial life and evolution. It simulates Von Neumann Machines (and Von Neumann probes like the Monolith from 2001: A Space Odyssey) better than it simulates biological life necessarily.DarwinbotsSimilar to other ALife programs (such as Avida notably) organisms (called "bots" hereafter) are simulated by a DNA script which defines behavior. Conceptually the DNA is a large Finite State Machine that reads various sensory inputs, modifies them, and connects them to various outputs and actions. Bot DNA files are in ASCII with a .txt extension, which allows anyone familiar with the DNA language to write and share DNA files with notepad.The bots' world is a large non-discrete plane. There are no "grids" bots are placed in, as in cellular automata. Rather, the bots move and roam around like ants on a giant pane of glass.Bots receive energy ("nrg") by eating other bots. A few bots (deemed "veggies") get nrg from the simulation for free to simulate an inflow of energy. Most actions (movement, DNA execution, eating, etc.) cost nrg.Conceptually, Darwinbots is the ALife descendant of C Robots, as opposed to Avida or Tierra which descend from Core Wars. Most of the universe rules in Darwinbots descend from that conceptual past.A certain level of abstraction is necessary to keep the simulation running at decent speeds. Concepts help to provide that level of abstraction. For instance, Darwinbots does not simulate proteinebiosynthesys or enzymatics. Instead, the DNA directly controls a bot's behavior. However you can simulate simple hormones by variables which control feeding, reproduction, growth, or any other physical process.What are bots?Every bot is represented by a circle of a given size and color. A bot's "eye" is marked by a white dot on the circle. The eye consists of nine simple sub eyes called eyeX where X is between 1 and 9. These simple eyes return a value that roughly corresponds to the apparent size of the nearest object it can see through that eye.Bots also have tactile senses allowing them to feel when another bot has bumped into them or when the bot is being attacked. At present there are no long range senses available to the bots (such as sounds in higher organisms or chemical signals in bacteria).The sensory inputs of bots are analyzed through its DNA, which is essentially a program, written in a specially designed FILO (First in last out memory stack/array) language, designed to be as robust to mutations as possible. Most bots' DNA is made of only ~6-20 procedures called genes, themselves made up of 20-200 operations. Each operation can potentially change through mutations.Every bot has its own Energy supply. Most actions cost nrg. If a bot reaches 0 nrg, it dies. Most bots reproduce when their nrg levels are above a certain threshold determined by the DNA. Energy can be replenished by taking energy from other bots in the simulation (analogous to hunting in real ecosystems), by feeding on stored energy reserves (called "body"). Bots also are resupplied by the simulation if they are veggies or alga. Veggies receive energy for free over time (analogous to plants in real ecosystems).Bots use non-material shots to feed, attack, remove waste, infect, or communicate. Shots are single points with no mass or physical dimensions.Bots can also make Ties to each other that can harden to form more complex multicellular structures that can share food or tasks, or just drag each other around.Mutations and Natural SelectionWhen bots reproduce, their DNA is passed to the child, sometimes with a random change, which might affect the pattern of bot's behavior. Just as in real evolution, when a change in DNA improves the bot's ability to survive and reproduce, these new mutations will spread through the population; otherwise, they will likely disappear. Note that the simulation itself is not directly interfacing with the DNA or mutations. Increases or decreases in fitness are strictly emergent. Junk code generally gives an evolutionary disadvantage through higher DNA maintenance or processing energy costs.Because the program does not directly decide how fit an organism is, a bot's survival depends on its long term, combined strategies for movement, energy management, reproduction, etc. There is no limit on sophistication of the DNA code: most user written bots can be quite complex.Unfortunately, Darwinbot evolution takes time. Because a bot generation can last many thousand cycles, and most simulations run at maybe 15 cycles a second, it can take many hours or even several days before significant natural selection can occur.The optimal strategy for the impatient is to find an old computer and set up a simulation and forget it for about a week.Battle BotsBattle bots are similar to Von Neumann Berserker probes, like the replicators in Star GateWhile the program has been developed mainly to simulate artificial life and evolution, it has also been used as a playground for testing programming skills. Complex DNA programs for bots can be designed from scratch since the DNA language is human-understandable. The user designed bots are placed in an arena where they fight until one species wins. Several leagues have been established with different rules and ratings that are periodically updated as new species are introduced.Note that it is considered animal cruelty if you reference * [.pain] in your DNA code, and you will be [prosecuted by the ASPCA.] ;-)Return to Main PageRetrieved from "http://wiki.darwinbots.com/index.php?title=Introduction&oldid=5425"Page: Screen shotsScreen shots - WikiManualTypical SimulationA typical simulation... those yellow guys are Turneria Preservans (called this way because John Turner programmed them and they are kinda ecologist robots) eating the vegetable Alga Minimalis, in green.Zoomed inA zoomed scene from the same simulation. Robots suck energy from each other by shooting "attack particles" to the victims, which, if reached, are forced to shoot them back the white energy particles. That's why you see such a mess of coloured dots. There's a banquet going on there!Look at the two yellow bots tied at the centre/bottom of the screen. These are a Turneria and his newborn child. In a few seconds the tie will break and they'll go their own way (notice also that the drawings inside them are identical: it means that no mutations occurred during the duplication process).GraphsThere are many different graphs you can display to follow the evolution of the simulation and its inhabitants. Just as an example, these are population/cycles, Average DNA mutations/cycles and average sons/ cycles. Obviously divided by species.Other ToolsOther tools to play with. The single robot's data (species name, energy, age, offspring, mutations number, and so on), his complete DNA (a program written in a simple interpreted language), a console to debug it easily -just in case you want to program your own. You can even look at the robot's genes activation in real time in a winamp style :)Options WindowAnd this is the simulation set-up window. As you can see, there are many options to tinker with.Just to mention some of those you can't see: under the General tab, field size and geometry, population control; under Physics, friction, moving and swimming factors, brownian motion; under Costs, the energy costs/benefits ratios; under Mutation rates, a general mutation multiplier; and more: autosaving parameters, database recording, internet organisms sharing.MicroscopeOk, this one has been slightly modified with Paint Shop Pro. Just an edge contour, anyway. It looked so "microscope" this way! But the worms are true multicellular organisms, swimming. They develop from a single egg cell, dividing many times to form the complete body, and tieing all the child cells in a precise shape. Then they go around swimming, eating and reproducing like any good animal should do.It took me a week to program them!ExcelThis is what you can get by reloading the database files generated by DarwinBots into Excel or in a database software. For example, this scatter graph shows each robot with a point P=(x,y)=(birth cycle, accumulated mutations). For each robot, birth cycle, mutations, dna length and so on have been recorded.Excel GraphedAnd these are the same data passed through a simple program which plots the graph using colour to render the points density.This means that yellow stands for a higher number of robots falling over the same graph's coordinate.
+Notice the little flames detaching upwards from the main strain, representing branches in evolution, suddenly abandoned.Page: Your First SimulationsYour First Simulations - WikiManualYour First SimulationsFrom WikiManualSo, you've just downloaded Darwinbots. Your question now is probably "what now?" Darwinbots is a wonderfully open ended program, but that can be daunting at first. When you're done with these tutorials, you'll feel confident in the controls, and hopefully excited enough to begin some really incredible simulations of your own![Your Very First Simulation][Competition in the Bots' World][Understanding F1 Standard][Playing with the Controls][Recording Techniques]Retrieved from "http://wiki.darwinbots.com/index.php?title=Your_First_Simulations&oldid=3365"Page: Robot TutorialRobot Tutorial - WikiManualRobot TutorialFrom WikiManual[Basic Bot]
+[Advanced Shot Bot Tutorial]
+[Introduction to Tie Feeding]
+[Multibot Tutorial] (very advanced, be sure you have a firm grasp on the DNA language and the simulation environment)
+[Purple Youko's tutorial (old, but still very good)]
+[Conditionless Bots]
+[Inline Conditions Tutorial]
+[Tie Tutorial]
+[BotTxt] Bot text. Add any bot you would like to explore/talk about.
+[Harvasting bot collective canibals] This bot is explained, a small manual inside a bot.
+
+For a Russian beginner Darwin-Bot tutorial follow [this link]For the ' single store' tutorial follow [this link]Retrieved from "http://wiki.darwinbots.com/index.php?title=Robot_Tutorial&oldid=5505"Page: SysvarsSysvar - WikiManualSysvars (System Variables) are named memory address for variable integers.Every Bot has its own memory to store its situation and what actions it will do every cycle.Most of them cause an action each cycle if they store a number that is not 0, like "commands".
+Some store actual information each cycle, so they are basically "read only". Because even if you write in that address, many things will automatically overwrite this value each cycle.
+A Few of them cause no actions and only change by command, like free "variables".
+
+System variables you're likely to see in Robot DNA:Reproducing:[.robage] 9
+[.mass] 10
+[.timer] 12
+[.repro] 300
+[.mrepro] 301
+[.sexrepro] 302
+[.fertilized] 303
+
+Movement:[.aimsx] 6
+[.aimdx] 5
+[.up] 1
+[.sx] 3
+[.dx] 4
+[.dn] 2
+[.maxvel] 11
+[.setboy] 314
+[.rdboy] 315
+Forwards compatibility note: aimdx is the old name for aimright, aimsx is the old name for aimleft
+
+Chloroplasts:[.chlr] 920
+[.mkchlr] 921
+[.rmchlr] 922
+[.availability] 923
+[.sharechlr] 924
+Forwards compatibility note: light is the old name for availability. None of the chloroplast commands are supported in versions pre 2.46
+
+Population:[.totalbots] 401
+[.totalmyspecies] 402
+
+Shooting:[.shoot] 7
+[.shootval] 8
+[.aim] 18
+[.setaim] 19
+[.kills] 220
+[.backshot] 900
+[.aimshoot] 901
+
+Shot:[.shflav] 202
+[.shang] 209
+[.shup] 210
+[.shsx] 213
+[.shdx] 212
+[.shdn] 211
+
+Position:[.velscalar] 196
+[.vel] 200
+[.velup] 200
+[.velsx] 197
+[.veldx] 198
+[.veldn] 199
+[.edge] 214
+[.fixed] 215
+[.fixpos] 216
+[.xpos] 219 217
+[.daytime] 218
+[.sun] 400
+
+Eyes:[.eye1] 501
+[.eye2] 502
+[.eye3] 503
+[.eye4] 504
+.eye5 505
+[.eye6] 506
+[.eye7] 507
+[.eye8] 508
+[.eye9] 509
+[.eyef] 510
+[.focuseye] 511
+[.eye1dir] 521
+[.eye2dir] 522
+[.eye3dir] 523
+[.eye4dir] 524
+[.eye5dir] 525
+[.eye6dir] 526
+[.eye7dir] 527
+[.eye8dir] 528
+[.eye9dir] 529
+[.eye1width] 531
+[.eye2width] 532
+[.eye3width] 533
+[.eye4width] 534
+[.eye5width] 535
+[.eye6width] 536
+[.eye7width] 537
+[.eye8width] 538
+[.eye9width] 539
+
+Gains & Losses:[.bodgain] 194
+[.bodloss] 195
+[.pain] 203
+[.pleas] 204
+[.shflav] 202
+[.hit] 201
+[.hitup] 205
+[.hitsx] 208
+[.hitdx] 207
+[.hitdn] 206
+
+Body & Waste:[.nrg] 310
+[.body] 311
+[.fdbody] 312
+[.strbody] 313
+[.waste] 828
+[.pwaste] 829
+
+Viruses:[.mkvirus] 335
+[.thisgene] 341
+[.dnalen] 336
+[.vtimer] 337
+[.vshoot] 338
+[.genes] 339
+[.delgene] 340
+
+Defense:[.mkslime] 820
+[.slime] 821
+[.mkshell]
+
+(The page content was cut off here in the retrieval, but it continues with more defense, poison, venom, etc., in the full archive.)Page: OperatorsOperator - WikiManualOperatorFrom WikiManual(Redirected from Operators )Operators you're likely to see in Robot DNA . Data is stored in Sysvars.Updated for version 2.46 on 10/26/2013 by BotsareusOperators:| Flow Commands : cond stop end start else Store Commands : store The following commands are not supported in versions earlier 2.46: Basic Commands : add & sub mult & div rnd * mod sgn abs Advanced Commands : angle dist ceil floor pyth The following commands are not supported in versions earlier 2.46: anglecmp root logx sin cos | Logical Comparison Operators : > < >= <= = != %= !%= = != !< Logic : true false and or not xor Stack Operators : Integer Stack: clear drop dup swap over Boolean stack: clearbool dropbool dupbool swapbool overbool Debug: Not supported in versions earlier 2.46: debugint debugbool Bitwise Command : ~ Complement & AND | OR ^ XOR ++ increment stack value -- deincrement stack value - negate stack value << bit shift left >> bit shift right |Retrieved from "http://wiki.darwinbots.com/index.php?title=Operator&oldid=5484"Page: IRCIRC - WikiManualIRCFrom WikiManualServer DetailsURL: darwinbots.com
+Port: 6667
+Channel: #db - General Darwinbots Chat
+Channel: #dev - For discussion on the development of Darwinbots (Programmers)
+
+How to Connect?There are a few choices on how to connect to the IRC channel. The fastest and easiest way is to use the online Mibbit client. Another option is to use a desktop client such as mIRC.MibbitMibbit is an online IRC client. To use it, just follow [this link]. All you have to do is type in the nickname you want and press connect.mIRCThere are thousands of guides on how to install mIRC around the web, I will just assume you have it installed.Start mIRC
+Open up the "Select Server..." dialog (File->Select Server), this may already be open after you start mIRC.
+Press Add
+Fill in the boxes: darwinbots.com is your IRC Server, and the port is 6667. Leave group and password blank.
+Press Add, then Ok.
+Now all you have to do is connect. (File->Connect)
+
+Other IRC ClientsThese should be roughly the same as mIRC. Just make sure you have "darwinbots.com" as your server and 6667 as your port.Basic IRC Commands/join #channel - joins a channel, for us they are #db and #dev
+/msg <username> message - Sends a private message to <username>
+
+Internet_Mode_Fix#IRC_CommandsRetrieved from "http://wiki.darwinbots.com/index.php?title=IRC&oldid=5063"Page: Robot DNARobot DNA - WikiManualRobot DNAFrom WikiManualDarwinbots 2How the DNA works[Genes]
+[Execution Flag]
+The [Stack]
+[Custom labels] (or variables if you prefer)
+[Order of actions]
+
+DNA commandsAn overview of each and every DNA [command], from sysvars to logical operators.[2.4 Operators]
+[Pre2.4]
+
+Darwinbots 3[Differences from DB2]
+
+The Different PartsHow The DNA WorksRetrieved from "http://wiki.darwinbots.com/index.php?title=Robot_DNA&oldid=5614"Page: ConceptsConcept - WikiManualConceptFrom WikiManual(Redirected from Concepts )This is for concepts in Darwinbots that don't fall into coding or interface categories.Contents
+
+SubstancesBot Attributes[Veggy]
+[Single Bot] (SB)
+Multibot (MB)
+[Nano bots] (NB)
+[Zerobot]
+[Sharing for MBs]
+[Organism]
+[Corpse]
+
+Novel Bot BehaviorsBirthingOtherRetrieved from "http://wiki.darwinbots.com/index.php?title=Concept&oldid=5317"Page: Simulation OptionsSimulation Options - WikiManualSimulation OptionsFrom WikiManualWhat would you like to learn?Retrieved from "http://wiki.darwinbots.com/index.php?title=Simulation_Options&oldid=3450"Page: LeagueLeague - WikiManualLeagueFrom WikiManualA brief history and overview of leagues, their rules, and how to set up a new league in post 2.35.Leagues[F1 League]
+[F2 League]
+[Multibot League] aka MB league
+[Short Bot League] aka SG (single or short gene) league
+[Single Store league] aka SS league
+
+Running a LeagueHopefully I'll post a quick overview of how the league batch running works sometime soon.Retrieved from "http://wiki.darwinbots.com/index.php?title=League&oldid=4374"Page: Evolution SimsEvolution Sims - WikiManualEvolution SimsFrom WikiManualOur best to provide a comprehensive listing of simulations done in Darwinbots.Before You StartYou must understand evolution before you can hope to judge the success (or lack thereof) of an Evolution Simulation (sometimes called an evosim).  Below are some links to Wikipedia that provide useful knowledge that is generally unknown to the layman on evolution.[Punctuated Equilibrium] - Theory that states that speciation and sudden evolutionary change can only occur in small gene pools. In real life, this tends to be at the edge of what the species finds survivable. These events are rare (hence "punctuated") and are separated by periods of little change.
+
+Seems to be applicable in Darwinbots since the most striking mutations happen in regions where selection pressures are high.-- [Endy] [chat] 17:15, 24 Nov 2005 (MST)[Muller's Ratchet] - Asexual creatures can accumulate "bad" mutations if mutation rates are higher than selective pressures. Eventually this leads to extinction.
+
+Finding the BestIn Darwinbots and in real life there are those individuals who stand apart from the crowd. These are the founder mutants, the lucky few that have DNA that provides them a special advantage or interesting behavior.Finding them though can be a challenge in and of itself. The easiest method is the Crown or King(add link) Button. A single click will highlight the "best" bot in a sim. In the beginning, many bots share virtually identical DNAs making this useless. As time progress however only those bots best adapted to the local environment will be selected, those that have passed the test of time and are more than fit for further evolution or in-depth DNA analysis.Another method is to find good mutations by watching the success of their descendants. With a low enough mutation rate this is fairly easy, as the colors won't vary too rapidly for you to keep up with.A final method is to simply look for those bots you find to be the most interesting. Perhaps they do an oddball dance, or use ties in an unusual way. Either way providing they can self reproduce and hunt well enough they can be scooped from their crowded native sim and dropped into a pristine simulation. These will then further develop their traits, with no boring brethren to worry about. Alternatively their DNA can be analyzed to find the source of their behavior, and the behavior incorporated into a more stable version.Something else useful is the population graph provided in DB. Even while you're away with everything sped up, the graph will continue to faithfully display current population dynamics. Upon seeing a large gradual increase, you can take a look and find out how the population growth was made possible.Once you find an interesting bot, you can then use the [Save Robot DNA] feature.Your First Evolution SimUnfortunately, simply enabling mutations and waiting a few hours doesn't usually result in evolving complex behaviors. Using certain settings can greatly increase your chances of evolving an "intelligent" or interesting-behavior bot.
+Here are some general guidelines:1: Don't be afraid to come by the forums and ask if you have a problem. Seriously, that's the reason why it's there.2: Patience is key. The most successful evosims have usually run for over 1 million cycles and hundreds of hours.3: Decrease the amount of veggies. If there are too many veggies, a bot will usually develop simple eating behaviors, such as just waiting in one spot for food to pass by. If there are just a few veggies, the bots will need to actively search for them. This can be achieved by going to general settings and decreasing maximum number of veggies or repopulation threshold to low numbers.4: Increase sim size. The larger the sim, the more "intelligent" a bot will need to be to successfully find food.5: Decrease Mutation rate. Although you may think the higher the mutation rate, the better, it's actually the opposite. If the mutation rate is low, then the good genes that the bot has already evolved have a higher chance of staying intact. You could be the best bot in the sim, but if your children are all mutated beyond any hope of survival, then it won't do you any good. A mutation rate of 1/32x is usually best.6: Add shapes and edges. If a bot evolves in a complex environment, it will develop complex behaviors to deal with it.Feel free to add to this list as you start making your own evosims! Good luck!Commonly Seen Evolved BehaviorsCommon Mutation AreasThese are all major locations that have been observed as likely to mutate, typically increasing or decreasing the amount a particular trait is expressed.Continual Motion
+fixed
+Increased energy required for reproduction
+inc/dec energy given to young at birth
+continual shooting
+easing of family avoidance
+Deliberate family hunting
+Use of tielen1 to affect birth tie
+continual reproduction
+Non-reproducing
+Continual tieing
+Increased body levels
+
+Favorite Simulation SettingsCurrent evosimsSee [Moonfisher's evosims] in the forum; includes a working Neural Network evosim, an advanced Zerobot sim, and a working co-evolution sim.Also see [the Co-Evolution topic,] also in the forum, featuring ikke and Peksa's co-evolving evosims.Retrieved from "http://wiki.darwinbots.com/index.php?title=Evolution_Sims&oldid=5413"Page: Technical DetailsTechnical Details - WikiManualTechnical DetailsFrom WikiManualThis is where the exact forumals used in the program will be stored.  Some can be quite scientific, and require a fair amount of knowledge in computer science, physics, and/or mathematics.  Others are just arbitrary, and have little if any basis in anything real.Retrieved from "http://wiki.darwinbots.com/index.php?title=Technical_Details&oldid=3437"Page: Version HistoryVersion History - WikiManualDB's HistoryCommunity's HistoryDarwinbots was created originally by Carlo Comis. As the program grew in size, thanks to both Carlos' support and user interest, a forum was sought out to replace the original message board. This forum was created in July of 2003, using a Proboards free forum, with prominant messages reposted.In October of 03 a new type of bot was born, Tie Feeders. This method discovered by PY, who would later become the primary programer, helped to make DB more exiciting and intersting with red laser like ties firing across the screen.Time passed and DB continued to grow. Numsgil was also kind enough to lend a hand with the massive programing load, helping to advance the program in bold new directions and fix the numerous bugs that crop up. In time it was apparent that the Proboard Forum was no longer meeting the community's needs and a poll was taken up to move to a new forum.Proboards Total Posts: 4,869 July 03 - Feb 05Invision Our members have made a total of 4,893 posts Feb 05 - May 05 (and beyond)The Invision Forum was a definite success, within 4 months the board had more posts than ever in the old forum. The desire to expand also led to the creation of this very Wiki; created as a way for all members to share their knowledge. Recently the official DB wiki has become the homepage, due to more availability for user interaction.A wiki was placed in wikipedia as DB assumed a larger role in the alife community.Recent News' Area below is currently being worked on :) -- [Endy] [chat] 15:05, 2 Nov 2005 (MST)
+The most recent changes and some of the largest ever taking place is the splitting of DB into different programs. Cell and ? are two brother programs created by some of our own. While sharing the same basic structure currently they're working to tackle alife from different angles.Another major change is the Port over to C   and the first ever complete stabilization of an older version (#?).Most Interesting Bugs HistoryDuring testing of the new versions several major bugs were observed(all fixed now), while these were bizzare to say the least; they also provided an interesting chance to observe evolution in action, as bots were forced to cope with the new situations.One a bug in the tie routine enabled bots to tie to absolutly nothing. They could even strangly feed while tied. Another allowed bots to leave the normal screen area and get outside of their little universe. This new area, however, didn't allow shot feeding as shots came left bots only to turn up inside the normal simulation area. Tie Feeders suffered from snapping ties, but were able to receive some food.Another odd bug allowed bots in larger sims with gravity, to raise up into the "air" comming to rest on an invisible floor. Several were observed following alga up this chimmney, allowing them to feed from the plants once on the floor.Retrieved from "http://wiki.darwinbots.com/index.php?title=Version_History&oldid=4940"Page: ReadmeReadme - WikiManual"Current" Version ReadmeImportant Information about DarwinBots V2.35If you are reading this it means that you have downloaded DarwinBots Version2.37 30-05-05Changes for V2.37For .4 From NumsgilFixed the overflow bug that was supposed to be fixed in 2.37.3
+
+For .3 From NumsgilFixed an overflow error with shots trying to go too fast because the shot's parent had an invalid velocity.
+Fixed the number of mutations it says a bot has.
+
+For .2 From NumsgilFixed the mutations probability screen from displaying wrong values
+Added folder command to change which folder your internet sharing too/from on the server
+The robot details screen's DNA display is now presented better.
+
+For .1 From Numsgil:Fixed all save routines. This allows internet sharing, saving organism, and save simulation all to work again. In addition, save settings now saves the newer settings as well.
+Fixed a small graphical bug with mutations enable/disable toggle.
+
+For .0:
+From Numsgil:
+New Features:User specified random seed values for the random number generator.
+0 translational momentum mode, to simulate low Reynold's numbers (that is, movement through a high friction/high viscosity environment, like land for most animals or water for microscopic organisms.)
+Statistical displays in the mutation probability screen as shvarz requested. (Tells you what chance a new born bot has to be mutated). The values expressed are not accurate, because mutations are context based. I'll keep working on this area.
+Changed child's immunity to parent's shots from 10 cycles to 2 (age of 0 and age of 1).
+Made some minor speed optimizations.
+Up/down wrap and left/right wrap are now enabled
+New veggy repop controls to control frequency and amount of a repopulation event
+Stealth Mode. DB puts an icon on the system tray and makes itself scarce. Good if you don't want to tempt yourself or someone else to play with DB while a sim runs.
+
+Bug Fixes:Fixed the splash screen from freezing the program if you didn't close it properly.
+Fixed several weird mutation bugs that were cropping up from DNA not ending with an end. I have no idea what happens now, but at least it won't crash.
+Fixed an overflow bug with permanent waste.
+Fixed an overflow bug with a shot's energy being too large.
+Fixed an odd bug with inc and dec costing as much as a store command
+Internet sharing had a nasty bug that prevented it from connecting to any servers. This has been fixed.
+
+From PY:
+New Features:Tie physics reworked such that ties have much greater affinity for being the defined length. Not so easy to stretch or shrink as they were previously.
+
+Added .tielen1 through .tielen4 and .tieang1 through .tiang4Shape mutations added
+Mutations enabled/disabled toggle added. now yo don't need to physically change the mutation rates. Just hit the toggle. In fact settings of zero
+
+are no longer a guarantee of zero mutations as the rate of change can still mutate away from zero.Shape setup added to the DNA file of the robot. Syntax "shp 3" anywhere in the DNA file will give you a triangular robot.
+
+Known new issues:
+For some reason the robot with ID 1 isn't visible to other bots. This is usually a veggy, so you'll end up with a stealth veggy in most simulations.Changes for V2.36Automated League Running. Set up your own leagues quickly and easily.
+Streamlined simulation. I've clocked my computer quadrupling the speed of 1000 robot simulations.
+Physics system reworked to give more realistic collisions.
+New sysvars:
+
+A. .thisgene - returns the current gene's number. Designed for *.thisgene .mkvirus store to create self perpetuating viruses.
+  B. .aimshoot - fires a shot at an angle compared to the eye spot. Usage:
+     20 .aimshoot store
+     -1 .shoot storeSeveral tiny bug fixes. You probably won't notice them.
+Reworked Options Panel. Should look more professional.
+Pond Mode separated. You can now run corpses outside of Pond Mode for instance.
+If (okay, when) minor bugs are found and I get PY's code I'll release 2.36.1 and put any new changes I can think of here.
+
+Changes for V2.35Numsgil joins the programming team! YAY!
+Major overhaul to the newly introduced mutations trigger system. Now able to simultaneously run up to 9 scripts.
+Loads of new operators and functions added
+  A. addstore, substore divstore multstore - number .memoryplace addstore same as *.memoryplace number add .memoryplace store. For those who know C, it is similar to the += commands.
+  B. dup - places a copy of the top of the stack onto the top of the stack.
+  C. sqr - places the square root of the top number on the stack on the stack.
+  D. abs - returns the absolute value of the top number on the stack onto the stack.
+  E. sgn - returns the sign on the top number on the stack onto the stack.
+  F. ^ - takes the second value on the stack to the first value on the stack power. Ie: 5 2 ^ places 25 onto the stack
+  G. pyth - finds the magnitude of a vector given its coordinates. That is, given two numbers, it will return sqr(number1 ^ 2 + number2 ^ 2)
+  H. mod - similar to div but returns the remainder instead.
+  I. ceil and floor - ceil lowers a value that is too high to a threshold value. Floor does the opposite. This is useful if you want to set a limit on how high or low a number should be.
+
+For instance, "*.refslime 200 ceil *.slime sub .mkslime store" for a single bot.A new conditions stack
+  A. and - takes top two conditions and 'and's their values together. Similar with or, xor
+  B. not - takes top value on conditions stack and negates it.
+  C. All conditions on conditions stack that aren't evaluated at the end of the cond are 'and'ed together
+
+cond
+    5 6 >
+    5 6 < or not
+    startThis sample cond will return false, meaning that the gene won't be executed. 5 6 > is false, 5 6 < is true, or "or"s them together, so it returns true. Then not negates that true, making it false.New evaluation functions. Here's a list of all of them you now have
+  A. <=, >=, !>=, <, >, !<=, =, !=, %=, !=%, =, !=, !<
+  B. ~= takes three values from the stack. 10 20 30 ~= will see if 10 and 20 are within 30% of each other
+Slew of new sysvars:
+  .thisgene - returns the current gene's number. Designed for *.thisgene .mkvirus store to create self perpetuating viruses.
+  A. velX functions (velup, deldn, veldx, velsx) give bots velocity from its frame of reference
+  B. bodgain, bodloss - similar to pain/pleas combo, but with body. Could be very useful for detecting -6 shots getting through.
+  C. velscalar - gives you the scalar (ie: magnitude) of your velocity. People familiar with physics will recognize velscalar as 'speed' as opposed to velocity.
+  D. shflav - where shang gives the angle of a shot without its flavor (type), this does the opposite, that is, gives the flavor of the shot without the angle
+  E. trefbody - gives the body points of a robot at the other end of a tie.
+  F. trefshell - gives the shell points of a robot at the other end of a tie.
+  G. trefxpos, trefypos - gives the coordinates of a tied robot.
+  H. trefvelmysx, trefvelmydx, trefvelmydn, trefvelmyup - gives the velocity of a robot at the other end of your tie from your frame of reference.
+  I. trefvelscalar - the speed of a robot at the end of your tie.
+  J. trefvelyoursx, trefvelyourdx, trefvelyourdn, trefvelyourup - gives the velocity of a tied robot from its point of view. That is, how fast does it think it's moving.
+  K. refmulti - is the robot you're looking at a multibot?
+  L. refshell - how much shell does the robot you're looking at have?
+  M. refbody - how much body does the robot you're looking at have?
+  N. refxpos, refypos - where exactly is the robot you're looking at?
+  O. refvelscalar - how fast is the robot you're looking at moving. In absolute terms, not in relative terms.
+  P. refvelsx, refveldx, refveldn, refvelup - how fast is the robot you're looking at moving FROM YOUR POINT OF VIEW. If you're heading towards a stationary object, it's refvelup will appear to be negative.
+  Q. hit - Has your bot been hit by another bot?
+Returned shot vector bug fixed.
+  A. For those who noticed long trails of energy shots trailing behind two bots engaged in a dogfight, this has been fixed. The problem was that the returned energy shot was negative half the speed of the instigating body or energy shot. This has been changed to negative half the velocity with respect to the shot bot's vector. Bottom line: dogfighting
+Waste level of Alzheimer's tentatively set to 400 instead of 1000. Also changed from a constant to a variable, so a future custom set level by the user is easier to implement.
+Massive simulation speedup. The simulation has been drastically streamlined, allowing both larger and longer simulations. Individual results may vary, but the effects are most pronounced on simulations with >1000 bots. My computer has managed to quadruple the speed of those simulations.
+Info shots (shots of positive value) now degrade shell the same amount as body shots do.
+New bot files loaded from the options form are now automatically assigned a random color, 5 bots and 3K energy for the sim.
+Shot decay changed to be relative to the firing bot's vector, so fast bots can fire a shot ahead of them that travels as far ahead of them as a stationary bot's shot would.
+Bots are now charged energy for how much their velocity changed instead of how much they wanted it to. That is, if a bot stores a value of 32000 in .up, it doesn't get charged 32000 * movement cost. It gets charged change in velocity * movement cost (actually: change in velocity * movement cost * mass, but since mass is factored out in figuring velocity change, mass had to be factored back into the cost at the end).
+Long standing status bar bug fixed - The status bar wouldn't start properly when a simulation was restarted. This has been fixed.
+One more bug fixed that always caused an overflow. The level of Vloc (venom location) now cannot exceed 32000.
+Problems with saving / loading settings files have been sorted out.
+
+Changes for 2.34Fixed walls so that they don't get knocked around or killed by tie feeders.
+Added "dist" operator so that a robot can calculate the distance between its own coordinates and those of another.
+Modified the effects of shell to include defence against information shots and viruses. Shot strength depends on distance and the body size of the bot firing it.
+Raised the upper limit of shell to 200 for uni-bot and 400 for multi-bot
+Raised upper limit of slime to 200 for uni-bot and 400 for multi-bot. Also changed the way that slime degrades. Now loses 1/50 of its current value per cycle.
+Disabled venom and shot attacks on delgene memory location.
+placed limits of 100 points for externally stimulated memory locations mkshell, mkslime, strpoison, strvenom, fdbody, strbody
+Modified movement routines such that a single up, dn, sx or dx from any part of an MB (within reason) will affect the whole MB with respect to accelerations.
+
+This only extends to robots that are currently directly attached to the robot using the move command.Added .shang to supplement .shup, shdn, etc. .shang returns the angle of a shot that hits the robot but doesn't give the flavor.
+New and improved mutations interface. Fixed a bunch of bugs in the mutations routines and added a lot of new readbacks for the information window.
+
+2 new controls also added.Changes for 2.33A whole bunch of bugs relating to internet sharing fixed. Now working perfectly every time on my test version. Please report errors
+A new era of messing about has arrived! The new "operator", "angle" has arrived on the scene. This allows the robots an even greater sense of direction.
+
+They can now calculate the exact angle needed to reach a specific destinationAdded a button to the toolbar to disable "POFF"s when robots die. The piccy leaves a bit to be desired but what the heck.
+Severely modified database saving in response to some questions and suggestions.
+
+The database now saves a complete DNA of each robot when it dies. The DNA is split into separate genes for ease of reading.Added a "Snapshot" button to the toolbar.
+
+Page: SafemodeSafemode - WikiManualSafemodeFrom WikiManualAs of version 2.45.03 Darwinbots will include a new 'Safemode' feature which will make crash catching easier. If you experience a crash just restart the program and follow the instructions on the screen.Safemode works by trying to figure out at what point in the simulation the program crashed in 2,000 cycle intervals. There is a very rare chance that you will be prompted to enter diagnostic mode more then 3 times, if that happens just give the administrator the lastran.set file.You can also use safemode to send the administrator bugs. Just send him the lastran.set and lastautosave.sim files.Finally, you can disable safemode to improve performance by going to global settings. However, this is not recommended as there will be no way to debug the program if a crash or a bug happens.Please use the following precautions if you would like for safemode to work correctly:Never use 'Start New' or 'Load Simulation' if a simulation is already running. Save the settings and restart the program instead. If you don't do this and the crash happens during the first 2,000 cycles there will be no way to restore the data.
+Please have all of the robots that you started or loaded a simulation in there original condition just in case the administrator does not have them. Unless, specific robots where explicitly specified by the program.
+Safemode does not work on competitions that last more then one round. If you are running competitions and still want safemode to run correctly limit them to one round.
+
+Here is a visual walk trough on how to use safemode: [http://ftp.darwinbots.com/FinalDraftforSafeMode.jpg]Retrieved from "http://wiki.darwinbots.com/index.php?title=Safemode&oldid=5325"Page: Source CodeSource Code - WikiManualSource CodeFrom WikiManual[C# Version] - Darwinbots 3
+[VB version]
+[C++ version] - The C++ port.
+
+Retrieved from "http://wiki.darwinbots.com/index.php?title=Source_Code&oldid=4215"Page: IdeasIdeas - WikiManualIdeasFrom WikiManualWikiBot DesignThe wikiBot section is designed to allow collective work on a particular bot's dna[The Amazing Wikibot]Joint Programming Coding[Structure (C plus plus)] - discussion onlyAlternative Versions[Non-deterministic] An Alternative version of 2.36 by Carlos designed to allow inter-gene competition
+
+Other[Sexrepro experiment] An experiment conducted by Botsareus to showcase the power of sexual reproduction in survival evolution.[Zerobot and Survival special modes] What to expect?Retrieved from "http://wiki.darwinbots.com/index.php?title=Ideas&oldid=5583"Page: Other ResourcesOther Resources - WikiManualOther ResourcesFrom WikiManualOld DB LinksLinks to other useful ALife resources[Avida] is pretty much the standard for professional research. But Darwinbots will change that one day!
+[FreeBio] A page on digital organisms from FreeBio,who had surprisingly heard of us.
+[Grey Thumb Society] Science blogging about artificial life, emergence, complexity, etc ...
+
+Retrieved from "http://wiki.darwinbots.com/index.php?title=Other_Resources&oldid=5095"This compilation covers the primary documentation. If you need additional subpages (e.g., specific sysvar details or bot tutorials), provide the titles, and I can retrieve them. For the source code itself, check the GitHub repo linked earlier.
+

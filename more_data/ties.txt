@@ -1,0 +1,95 @@
+Tie
+Ties are like connections that bind two bots together. In the first 20 cycles after creation, they are springy. Once created, a bot can use it to feed using tie feeding. After 20 cycles a tie "hardens" to a hard tie "bone" and the bot becomes a Multibot allowing it access to special Sharing and tie commands as well as identification as a MB (Multi-bot).
+
+Sysvars:
+Ties are used by Single Bot to steal Energy from other bots by tie feeding as well as binding together other bots to create a MB.
+
+With a hard tie a bot gains the ability to use the Multibot sharing capability in addition to the commands shown below.
+
+Ties:
+.tie	330
+.stifftie	331
+.numties	466
+.tiepres	454
+.tienum	455
+.readtie	471
+.deltie	467
+.tieloc	452
+.tieval	453
+Multibot	
+
+-------------------------
+
+.tie
+V221.gif 330 .tie shoots a tie forward along the direction the bot is facing. The number stored in .tie will be important; that's the bot's only way to access the new tie for more complex interactions.
+
+Now blind robots can form ties too. These robots tie to there parent or else the robots they are touching.
+
+Sysvars:
+Ties:
+.tie	330
+.stifftie	331
+.numties	466
+.tiepres	454
+.tienum	455
+.readtie	471
+.deltie	467
+.tieloc	452
+.tieval	453
+Multibot	
+
+------------------
+
+.stifftie
+.stifftie ----- This one lets me change the stiffness of all my ties. At 1 they are springy but at the maximum value of 100, my ties get really stiff. Apparently this works by limiting the difference in velocity between me and my tied partner. Negative tie values are modded to 1. This affects the tie with the tieport stored in .tienum.
+
+-----------------
+.numties
+The condition *.numties tells the DNA how many ties are currently attached to the robot. In this instance no attempt is made to feed unless at least one tie is detected.
+
+cond
+*.numties 1 >=
+start
+-1 .tieloc store
+-1000 .tieval store
+1 .tienum store
+stop
+
+------------------
+.tiepres
+V221.gif .tiepres
+
+Returns the ID number of the most recently formed tie, whether the bot formed it itself or not.
+
+-----
+
+.tienum
+.tienum - The number stored in .tienum determines the tie that .fixlen and .fixang will affect.
+
+-------
+
+.readtie
+.readtie ----- I need to specify a tie id# to interogate before I can read values through it. This value stays with me for as long as I want so I only need to store it once.
+
+
+------
+
+.deltie
+.deltie - The opposite of .tie. The bot will attempt to delete any ties with the specified number. Did you remember to store the number you used for .tie?
+
+
+-------------
+
+.tieloc
+V221.gif .tieloc ----- I can comunicate through this tie. .tieloc lets me specify the memory address. If I enter -1 into tieloc, I can give or take some of your energy. If I enter -3 into tieloc, I can inject my opponent with venom or steal some venom. A value of -4 lets me give or take waste. A value of -6 lets me give or take body. This affects the tie with the tieport stored in .tienum.
+
+
+------------------
+
+.tieval
+.tieval - The number you want to store in their memloc or the amount of nrg to take/give. This affects the tie with the tieport stored in .tienum.
+
+
+
+
+

@@ -1,0 +1,14 @@
+Corpses
+
+These are bots that have died with Body remaining that bots can feed from.
+
+They can also be set to decay in one of three ways.
+
+Release Waste: Bot will release set amounts of wastes in random directions
+Release Energy: Bot will release set amounts of Energy in random directions
+No Decay: Bot will not decay, except for normal feeding.
+
+
+--------------
+
+

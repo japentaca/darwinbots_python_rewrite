@@ -1,0 +1,54 @@
+# Darwinbots Configuration - Multi-Species Setup
+
+# World settings
+world:
+  width: 2000
+  height: 2000
+  friction: 0.98
+  brownian_motion: 0.1
+  
+# Physics constants
+physics:
+  max_bot_radius: 50
+  collision_elasticity: 0.8
+
+# Simulation settings
+simulation:
+  target_fps: 60
+  cycles_per_frame: 1
+  
+# Initial population - Multi-species mode
+spawn:
+  # List of species to spawn
+  species:
+    - name: "Cannibal"
+      count: 8
+      dna_file: "more_data/bot_cannibal.txt"
+      color: [255, 0, 0]  # Red
+    
+    - name: "Herbivore"
+      count: 12
+      dna_file: null  # Will use default mover DNA
+      color: [0, 255, 0]  # Green
+  
+  # Veggies
+  num_veggies: 40
+  veggie_energy_gain: 10.0
+
+# Energy costs
+costs:
+  movement_per_speed: 0.01
+  body_maintenance: 0.001
+  
+# Reproduction
+reproduction:
+  min_energy_to_reproduce: 100
+  birth_tie_lifetime: 50
+
+# Rendering
+render:
+  window_width: 1200
+  window_height: 800
+  camera_follow: false
+  show_vision_rays: false
+  show_stats: true
